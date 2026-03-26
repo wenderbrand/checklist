@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bônus #2 — Checklist de Produtividade</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080a10;--bg2:#0c0f1c;--cream:#f0ebe0;--muted:rgba(240,235,224,0.55);--gold:#f0c619;--rule:rgba(240,235,224,0.1);--green:rgba(60,200,100,0.85)}
+html{font-size:16px}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;line-height:1.6;padding-bottom:80px}
+
+.header{background:var(--bg2);border-bottom:1px solid var(--rule);padding:32px 24px 28px;text-align:center}
+.badge{display:inline-block;background:var(--gold);color:var(--bg);font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:4px 14px;margin-bottom:16px}
+.header h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;line-height:1.05}
+.header h1 span{color:var(--gold)}
+.header p{font-size:.95rem;color:var(--muted);margin-top:10px;max-width:480px;margin-left:auto;margin-right:auto}
+
+/* TABS */
+.tabs{display:flex;justify-content:center;gap:0;margin:40px auto 0;max-width:400px;border:1px solid var(--rule)}
+.tab-btn{flex:1;padding:14px 0;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--muted);border:none;cursor:pointer;transition:background .2s,color .2s}
+.tab-btn.active{background:var(--gold);color:var(--bg)}
+.tab-btn:not(.active):hover{background:rgba(240,198,25,.08);color:var(--cream)}
+
+.wrap{max-width:640px;margin:0 auto;padding:0 24px}
+
+/* TAB CONTENT */
+.tab-content{display:none;padding-top:48px}
+.tab-content.active{display:block}
+
+/* PROGRESS */
+.progress-bar-wrap{background:var(--rule);height:6px;border-radius:0;margin-bottom:36px;overflow:hidden}
+.progress-bar{height:100%;background:var(--gold);width:0%;transition:width .4s ease}
+.progress-text{font-size:.78rem;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between}
+.progress-text span{color:var(--gold);font-weight:700}
+
+/* SECTION */
+.cl-section{margin-bottom:36px}
+.cl-section-title{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.cl-section-title::after{content:'';flex:1;height:1px;background:var(--rule)}
+
+/* ITEM */
+.cl-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);cursor:pointer;transition:opacity .2s;user-select:none}
+.cl-item:last-child{border-bottom:none}
+.cl-item.done{opacity:.45}
+.cl-item.done .cl-text{text-decoration:line-through;color:var(--muted)}
+
+.cl-box{width:22px;height:22px;border:2px solid var(--rule);border-radius:3px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+.cl-item.done .cl-box{background:var(--gold);border-color:var(--gold)}
+.cl-check{display:none;color:var(--bg);font-size:.85rem;font-weight:700}
+.cl-item.done .cl-check{display:block}
+
+.cl-text{flex:1}
+.cl-text strong{display:block;font-size:.97rem;color:var(--cream);font-weight:500;line-height:1.3}
+.cl-text span{font-size:.82rem;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+
+/* RESET */
+.reset-btn{display:block;width:100%;margin-top:24px;padding:14px;background:transparent;border:1px solid var(--rule);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s}
+.reset-btn:hover{border-color:rgba(240,198,25,.4);color:var(--gold)}
+
+/* CONGRATS */
+.congrats{display:none;text-align:center;padding:32px;background:rgba(240,198,25,.06);border:1px solid rgba(240,198,25,.25);margin-top:24px}
+.congrats.show{display:block}
+.congrats p{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--gold);margin-bottom:8px}
+.congrats span{font-size:.9rem;color:var(--muted)}
+
+.footer-note{text-align:center;padding:40px 24px 0;font-size:.82rem;color:var(--muted);line-height:1.8}
+.footer-note strong{color:var(--cream)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="badge">Bônus #2 — Produtividade Turbo</span>
+  <h1>Checklist de<br><span>Produtividade</span></h1>
+  <p>Sua rotina diária e semanal em forma de checklist interativo. Clique para marcar cada item concluído.</p>
+</div>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('diario')">📅 Diário</button>
+    <button class="tab-btn" onclick="switchTab('semanal')">📆 Semanal</button>
+  </div>
+
+  <!-- DIÁRIO -->
+  <div class="tab-content active" id="tab-diario">
+    <div class="progress-text">
+      <span>Progresso do dia</span>
+      <span id="prog-diario-text">0 / 0</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="prog-diario"></div></div>
+
+    <div class="cl-section">
+      <div class="cl-section-title">🌅 Manhã — Antes de começar</div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Defina as 3 tarefas mais importantes do dia</strong><span>Antes de abrir o e-mail ou redes sociais. Qual é o trabalho que realmente importa hoje?</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Estime o tempo de cada tarefa</strong><span>Coloque um tempo realista para cada uma. Isso evita que o dia seja tomado por urgências.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Deixe as notificações no silencioso</strong><span>Pelo menos nos primeiros 90 minutos do dia. Seu cérebro está no pico de foco pela manhã.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Configure o primeiro bloco Pomodoro</strong><span>25 minutos de foco total na tarefa #1. Timer ligado, celular virado para baixo.</span></div>
+      </div>
+    </div>
+
+    <div class="cl-section">
+      <div class="cl-section-title">☀️ Durante o dia</div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Faça pausas reais (5–15 min a cada hora)</strong><span>Sair da tela, tomar água, caminhar. Pausas regeneram foco — não são perda de tempo.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Capture novas tarefas sem interromper o fluxo</strong><span>Surgiu algo? Anote rapidamente e volte pro que estava fazendo. Não mude de tarefa no meio.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Verifique e-mails em horários fixos</strong><span>2x por dia é suficiente. Notificação em tempo real destrói qualquer bloco de foco.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Use a regra dos 2 minutos</strong><span>Se uma tarefa leva menos de 2 minutos, faça agora. Se não, agende para depois.</span></div>
+      </div>
+    </div>
+
+    <div class="cl-section">
+      <div class="cl-section-title">🌙 Noite — Revisão do dia</div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Revise o que foi feito hoje</strong><span>3 itens concluídos? Qual foi a maior conquista? Reconhecer progresso mantém a motivação.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Mova tarefas incompletas para amanhã (ou delete)</strong><span>Se uma tarefa ficou parada há 3 dias, talvez ela não seja tão importante quanto parecia.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Defina a tarefa mais importante de amanhã</strong><span>Só uma. Saber o que fazer ao acordar elimina a paralisia matinal.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Feche todas as abas e apps de trabalho</strong><span>Separe fisicamente o trabalho do descanso. Seu cérebro precisa do sinal de "acabou".</span></div>
+      </div>
+    </div>
+
+    <div class="congrats" id="congrats-diario">
+      <p>🎉 Dia completo!</p>
+      <span>Você completou todos os itens. Descanse — amanhã você começa do zero.</span>
+    </div>
+    <button class="reset-btn" onclick="resetTab('diario')">↺ Reiniciar checklist do dia</button>
+  </div>
+
+  <!-- SEMANAL -->
+  <div class="tab-content" id="tab-semanal">
+    <div class="progress-text">
+      <span>Progresso da semana</span>
+      <span id="prog-semanal-text">0 / 0</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="prog-semanal"></div></div>
+
+    <div class="cl-section">
+      <div class="cl-section-title">📅 Segunda-feira — Planejamento semanal</div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Defina os 3 objetivos da semana</strong><span>O que, se concluído, faria essa semana ser um sucesso? Escreva. Seja específico.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Bloqueie tempo no calendário para trabalho profundo</strong><span>Reserve pelo menos 2h por dia para o trabalho que realmente importa — sem reuniões.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Revise e limpe sua lista de tarefas</strong><span>Delete o que não é mais relevante. Reorganize por prioridade. Comece a semana sem lixo.</span></div>
+      </div>
+    </div>
+
+    <div class="cl-section">
+      <div class="cl-section-title">⚙️ Meio da semana — Execução</div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Verifique o progresso dos 3 objetivos (quarta-feira)</strong><span>Está no caminho? Precisa ajustar prioridades? Corrija antes que seja tarde.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Dedique 1h para tarefas administrativas acumuladas</strong><span>E-mails represados, responder mensagens, organizar arquivos. Bloco fixo, não urgência constante.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Atualize seu sistema de organização</strong><span>Novas tarefas foram capturadas? Coloque cada uma no lugar certo. Um sistema bagunçado é igual a nenhum sistema.</span></div>
+      </div>
+    </div>
+
+    <div class="cl-section">
+      <div class="cl-section-title">🔁 Sexta-feira — Revisão semanal</div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Revise o que foi concluído na semana</strong><span>Liste as conquistas, mesmo as pequenas. Ver progresso tangível é o maior combustível de motivação.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Identifique o que roubou mais tempo</strong><span>Reuniões desnecessárias? Redes sociais? Interrupções? Nomeie o problema para atacá-lo na semana que vem.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Processe todas as notas e capturas da semana</strong><span>Tudo que foi anotado no meio de bloco de foco? Agora é a hora de organizar e transformar em ação.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Defina os 3 objetivos da semana seguinte</strong><span>Comece segunda-feira já sabendo o que fazer. Planejamento feito na sexta = segunda mais produtiva.</span></div>
+      </div>
+      <div class="cl-item" onclick="toggle(this)">
+        <div class="cl-box"><span class="cl-check">✓</span></div>
+        <div class="cl-text"><strong>Desconecte completamente no fim de semana</strong><span>Descanso não é preguiça — é recuperação. Sem descanso real, a produtividade cai toda semana.</span></div>
+      </div>
+    </div>
+
+    <div class="congrats" id="congrats-semanal">
+      <p>🏆 Semana concluída!</p>
+      <span>Você completou todos os itens da semana. Isso é consistência — e consistência é o que separa quem sonha de quem executa.</span>
+    </div>
+    <button class="reset-btn" onclick="resetTab('semanal')">↺ Reiniciar checklist da semana</button>
+  </div>
+</div>
+
+<div class="footer-note">
+  <p><strong>Produtividade Turbo</strong> · Bônus exclusivo para alunos</p>
+  <p>Seu progresso é salvo automaticamente neste dispositivo.</p>
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',['diario','semanal'][i]===id));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.toggle('active',t.id==='tab-'+id));
+}
+
+function toggle(el){
+  el.classList.toggle('done');
+  updateProgress();
+  saveState();
+}
+
+function updateProgress(){
+  ['diario','semanal'].forEach(id=>{
+    const items=document.querySelectorAll(`#tab-${id} .cl-item`);
+    const done=document.querySelectorAll(`#tab-${id} .cl-item.done`);
+    const pct=items.length?done.length/items.length*100:0;
+    document.getElementById(`prog-${id}`).style.width=pct+'%';
+    document.getElementById(`prog-${id}-text`).textContent=`${done.length} / ${items.length}`;
+    const cong=document.getElementById(`congrats-${id}`);
+    if(cong)cong.classList.toggle('show',done.length===items.length&&items.length>0);
+  });
+}
+
+function resetTab(id){
+  document.querySelectorAll(`#tab-${id} .cl-item`).forEach(el=>el.classList.remove('done'));
+  updateProgress();saveState();
+}
+
+function saveState(){
+  const state={};
+  document.querySelectorAll('.cl-item').forEach((el,i)=>state[i]=el.classList.contains('done'));
+  localStorage.setItem('pt_checklist',JSON.stringify(state));
+}
+
+function loadState(){
+  try{
+    const state=JSON.parse(localStorage.getItem('pt_checklist')||'{}');
+    document.querySelectorAll('.cl-item').forEach((el,i)=>{if(state[i])el.classList.add('done')});
+  }catch(e){}
+  updateProgress();
+}
+
+loadState();
+</script>
+</body>
+</html>
